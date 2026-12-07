@@ -1,0 +1,6 @@
+# Kedua fungsi memeriksa identitas pemanggil sendiri (lihat _shared/http.ts).
+[functions.sync-lms]
+verify_jwt = false
+
+[functions.assistant]
+verify_jwt = false
