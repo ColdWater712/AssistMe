@@ -4,7 +4,8 @@ Asisten pribadi untuk mengatur tugas dan waktu, dengan deadline dari LMS Telkom 
 
 ## Fitur
 
-- **Hari ini:** deadline terdekat, beban 7 hari ke depan, dan jadwal hari ini
+- **Beranda:** hitung mundur deadline terdekat, menu cepat, beban 7 hari, dan jadwal hari ini
+- **Cari (Ctrl+K):** buka tugas atau jalankan perintah dari mana saja
 - **Tugas:** tugas pribadi dan tugas LMS, prioritas, catatan, pencarian
 - **Jadwal:** jadwal mingguan kuliah dan waktu belajar
 - **Kalender LMS:** sinkron otomatis dari URL ekspor kalender, atau impor file `.ics`
@@ -100,6 +101,8 @@ npm run build
 ```
 
 Untuk menjalankan mode penuh di lokal, salin `.env.example` menjadi `.env` dan isi.
+
+Menambah fitur: daftarkan di `src/lib/features.ts` (muncul otomatis di sidebar, menu HP, dan pencarian; `quick: true` untuk menu cepat), lalu tambahkan rutenya di `src/main.ts`.
 
 | Folder | Isi |
 |---|---|

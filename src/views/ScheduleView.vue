@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, inject } from 'vue';
 import { Plus } from '@lucide/vue';
-import BlockDialog from '../components/BlockDialog.vue';
+import { shellKey } from '../lib/keys';
 import { DAY_NAMES, isoDay } from '../lib/dates';
 import { now, state } from '../lib/store';
 
-const dialog = ref<InstanceType<typeof BlockDialog>>();
+const { openBlock } = inject(shellKey)!;
 const today = computed(() => isoDay(now.value));
 const days = computed(() =>
   DAY_NAMES.map((name, i) => ({
@@ -22,13 +22,13 @@ const days = computed(() =>
     <section v-for="d in days" :key="d.day" :class="{ today: d.day === today }" :aria-label="d.name">
       <header>
         <h2>{{ d.name }}<span v-if="d.day === today" class="sr-only"> (hari ini)</span></h2>
-        <button type="button" class="button icon" :aria-label="`Tambah jadwal ${d.name}`" @click="dialog?.open(d.day)">
+        <button type="button" class="button icon" :aria-label="`Tambah jadwal ${d.name}`" @click="openBlock(d.day)">
           <Plus :size="18" aria-hidden="true" />
         </button>
       </header>
       <ul>
         <li v-for="block in d.blocks" :key="block.id">
-          <button type="button" class="block" :class="block.kind" @click="dialog?.open(d.day, block)">
+          <button type="button" class="block" :class="block.kind" @click="openBlock(d.day, block)">
             <span class="time">{{ block.starts }}–{{ block.ends }}</span>
             <span class="task-title">{{ block.title }}</span>
             <span v-if="block.location" class="task-meta">{{ block.location }}</span>
@@ -37,5 +37,4 @@ const days = computed(() =>
       </ul>
     </section>
   </div>
-  <BlockDialog ref="dialog" />
 </template>

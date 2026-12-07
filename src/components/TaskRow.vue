@@ -3,11 +3,11 @@ import { computed, inject } from 'vue';
 import { Flag } from '@lucide/vue';
 import { dueLabel, timeLeft, urgency } from '../lib/dates';
 import { now, saveTask } from '../lib/store';
-import { openTaskKey } from '../lib/keys';
+import { shellKey } from '../lib/keys';
 import type { Task } from '../lib/types';
 
 const props = defineProps<{ task: Task }>();
-const openTask = inject(openTaskKey)!;
+const { openTask } = inject(shellKey)!;
 const level = computed(() => (props.task.done ? 'none' : urgency(props.task.due_at, now.value)));
 const meta = computed(() =>
   [

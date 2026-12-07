@@ -58,7 +58,7 @@ function reset() {
 
 <template>
   <div class="settings">
-    <section aria-labelledby="lms-title">
+    <section id="lms" aria-labelledby="lms-title">
       <h2 id="lms-title">Kalender LMS</h2>
       <ol class="steps">
         <li>Buka <a href="https://lms.telkomuniversity.ac.id/calendar/export.php" target="_blank" rel="noreferrer">halaman ekspor kalender LMS</a> dan login</li>

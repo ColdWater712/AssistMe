@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import TaskRow from '../components/TaskRow.vue';
 import { openTasks, state } from '../lib/store';
 
 type Filter = 'open' | 'lms' | 'done';
-const filter = ref<Filter>('open');
+const route = useRoute();
+const router = useRouter();
+// Saringan disimpan di URL agar menu cepat bisa langsung membukanya.
+const filter = computed<Filter>({
+  get: () => (route.query.saring === 'lms' ? 'lms' : route.query.saring === 'selesai' ? 'done' : 'open'),
+  set: (v) => router.replace({ query: v === 'open' ? {} : { saring: v === 'done' ? 'selesai' : v } }),
+});
 const query = ref('');
 const filters: { value: Filter; label: string }[] = [
   { value: 'open', label: 'Belum selesai' },
@@ -40,5 +47,5 @@ const shown = computed(() => {
   <p v-else-if="query" class="empty">Tidak ada tugas yang cocok dengan "{{ query }}".</p>
   <p v-else-if="filter === 'lms'" class="empty">Belum ada tugas dari LMS. <RouterLink to="/pengaturan">Hubungkan kalender LMS</RouterLink></p>
   <p v-else-if="filter === 'done'" class="empty">Tugas yang kamu centang akan muncul di sini.</p>
-  <p v-else class="empty">Semua beres. Tambah tugas lewat tombol Tugas di atas.</p>
+  <p v-else class="empty">Semua beres. Tambah tugas lewat tombol tambah.</p>
 </template>

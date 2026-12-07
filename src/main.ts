@@ -1,7 +1,7 @@
 import { createApp } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
 import { registerSW } from 'virtual:pwa-register';
-import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/geist';
 import './styles.css';
 import App from './App.vue';
 import TodayView from './views/TodayView.vue';
@@ -13,8 +13,9 @@ import { init } from './lib/store';
 
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior: (to) => (to.hash ? { el: to.hash } : { top: 0 }),
   routes: [
-    { path: '/', component: TodayView, meta: { title: 'Hari ini' } },
+    { path: '/', component: TodayView, meta: { title: 'Beranda' } },
     { path: '/tugas', component: TasksView, meta: { title: 'Tugas' } },
     { path: '/jadwal', component: ScheduleView, meta: { title: 'Jadwal' } },
     { path: '/asisten', component: AssistantView, meta: { title: 'Asisten' } },
