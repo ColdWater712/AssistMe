@@ -4,8 +4,8 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 
 [triggers]
-crons = ["*/30 * * * *"]
+crons = ["*/15 * * * *"]
 
 [vars]
 # Ganti PROJECT_REF dengan ID proyek Supabase kamu.
-SYNC_URL = "https://PROJECT_REF.supabase.co/functions/v1/sync-lms"
+FUNCTIONS_URL = "https://PROJECT_REF.supabase.co/functions/v1"

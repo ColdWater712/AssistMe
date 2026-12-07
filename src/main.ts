@@ -10,6 +10,7 @@ import ScheduleView from './views/ScheduleView.vue';
 import AssistantView from './views/AssistantView.vue';
 import SettingsView from './views/SettingsView.vue';
 import { init } from './lib/store';
+import { startReminders } from './lib/reminders';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -27,3 +28,4 @@ const router = createRouter({
 registerSW({ immediate: true });
 createApp(App).use(router).mount('#app');
 init();
+startReminders();

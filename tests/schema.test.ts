@@ -1,5 +1,5 @@
 // Menjalankan migrasi di Postgres tertanam dan memeriksa aturan akses (RLS).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -22,7 +22,8 @@ beforeAll(async () => {
     grant usage on schema auth, public to anon, authenticated, service_role;
     insert into auth.users values ('${A}'), ('${B}');
   `);
-  await db.exec(readFileSync(new URL('../supabase/migrations/20261208000000_init.sql', import.meta.url), 'utf8'));
+  const dir = new URL('../supabase/migrations/', import.meta.url);
+  for (const file of readdirSync(dir).sort()) await db.exec(readFileSync(new URL(file, dir), 'utf8'));
   await as('authenticated', A, `insert into tasks (title) values ('punya A')`);
 }, 60_000);
 
@@ -55,5 +56,24 @@ describe('aturan akses', () => {
     await as('authenticated', A, `update tasks set done = true where source_uid = 'u1'`);
     await sync('baru');
     expect(await as('authenticated', A, `select title, done from tasks where source_uid = 'u1'`)).toEqual([{ title: 'baru', done: true }]);
+  });
+});
+
+describe('notifikasi', () => {
+  const add = `insert into push_subscriptions (endpoint, p256dh, auth) values ('https://fcm.googleapis.com/a', 'k', 'a')`;
+
+  it('langganan hanya terlihat pemiliknya', async () => {
+    await as('authenticated', A, add);
+    expect(await as('authenticated', A, 'select * from push_subscriptions')).toHaveLength(1);
+    expect(await as('authenticated', B, 'select * from push_subscriptions')).toHaveLength(0);
+    expect(await as('authenticated', B, 'delete from push_subscriptions returning endpoint')).toHaveLength(0);
+  });
+
+  it('catatan terkirim tertutup bagi pengguna dan ikut terhapus', async () => {
+    await expect(as('authenticated', A, 'select * from reminder_log')).rejects.toThrow();
+    await as('service_role', '', `insert into reminder_log (endpoint, task_id, lead_hours, due_at)
+      select 'https://fcm.googleapis.com/a', id, 3, now() from tasks limit 1`);
+    await as('authenticated', A, 'delete from push_subscriptions');
+    expect(await as('service_role', '', 'select * from reminder_log')).toHaveLength(0);
   });
 });

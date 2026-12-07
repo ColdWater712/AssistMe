@@ -4,3 +4,6 @@ verify_jwt = false
 
 [functions.assistant]
 verify_jwt = false
+
+[functions.send-reminders]
+verify_jwt = false

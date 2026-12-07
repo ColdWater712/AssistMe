@@ -176,7 +176,7 @@ export async function removeFeed() {
   state.feed = null;
 }
 
-async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T> {
+export async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase!.functions.invoke(name, { body });
   if (!error) return data as T;
   // Edge Function mengirim { error } yang lebih jelas daripada pesan bawaan.

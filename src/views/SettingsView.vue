@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import ReminderSettings from '../components/ReminderSettings.vue';
+import { disableReminders } from '../lib/reminders';
 import { importItems, isDemo, now, removeFeed, resetDemo, saveFeed, state, syncNow } from '../lib/store';
 import { supabase } from '../lib/supabase';
 import { parseIcs } from '../../supabase/functions/_shared/ics.ts';
@@ -32,6 +34,12 @@ const connect = () =>
 
 const sync = () => run(async () => (await syncNow(), 'Sinkronisasi selesai.'));
 const disconnect = () => run(async () => (await removeFeed(), 'Kalender diputus. Tugas yang sudah masuk tetap ada.'));
+
+// Perangkat yang sudah keluar tidak boleh terus menerima nama tugas.
+async function signOut() {
+  await disableReminders().catch(() => {});
+  await supabase?.auth.signOut();
+}
 
 function onFile(event: Event) {
   const input = event.target as HTMLInputElement;
@@ -96,6 +104,8 @@ function reset() {
       <p v-if="error" class="error" role="alert">{{ error }}</p>
     </section>
 
+    <ReminderSettings />
+
     <section v-if="isDemo" aria-labelledby="demo-title">
       <h2 id="demo-title">Mode contoh</h2>
       <p>Tugas dan jadwal tersimpan di browser ini saja. Sinkron antar perangkat, kalender otomatis, dan asisten AI aktif setelah Supabase dipasang.</p>
@@ -106,7 +116,7 @@ function reset() {
     <section v-else aria-labelledby="account-title">
       <h2 id="account-title">Akun</h2>
       <p>{{ state.session?.user.email }}</p>
-      <button type="button" class="button" @click="supabase?.auth.signOut()">Keluar</button>
+      <button type="button" class="button" @click="signOut">Keluar</button>
     </section>
   </div>
 </template>
