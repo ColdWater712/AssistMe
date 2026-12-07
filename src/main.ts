@@ -1,7 +1,7 @@
 import { createApp } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
 import { registerSW } from 'virtual:pwa-register';
-import '@fontsource-variable/geist';
+import '@fontsource-variable/schibsted-grotesk';
 import './styles.css';
 import App from './App.vue';
 import TodayView from './views/TodayView.vue';
