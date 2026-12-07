@@ -102,7 +102,7 @@ npm run build
 
 Untuk menjalankan mode penuh di lokal, salin `.env.example` menjadi `.env` dan isi.
 
-Menambah fitur: daftarkan di `src/lib/features.ts` (muncul otomatis di sidebar, menu HP, dan pencarian; `quick: true` untuk menu cepat), lalu tambahkan rutenya di `src/main.ts`.
+Menambah fitur: daftarkan di `src/lib/features.ts` (muncul otomatis di menu HP dan pencarian, juga di sidebar bila `group` bernilai `Halaman`; `quick: true` untuk menu cepat), lalu tambahkan rutenya di `src/main.ts`.
 
 | Folder | Isi |
 |---|---|
