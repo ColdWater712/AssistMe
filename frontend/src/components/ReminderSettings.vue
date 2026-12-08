@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import {
   disableReminders, enableReminders, needsInstall, reminders, setLeads, testReminder, usesPush,
 } from '../lib/reminders';
-import { LEAD_OPTIONS } from '../../supabase/functions/_shared/reminders.ts';
+import { LEAD_OPTIONS } from '../../../backend/supabase/functions/_shared/reminders.ts';
 
 const busy = ref(false);
 const error = ref('');

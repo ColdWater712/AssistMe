@@ -10,14 +10,21 @@ Asisten pribadi untuk mengatur tugas dan waktu, dengan deadline dari LMS Telkom 
 - **Jadwal:** jadwal mingguan kuliah dan waktu belajar
 - **Kalender LMS:** sinkron otomatis dari URL ekspor kalender, atau impor file `.ics`
 - **Asisten AI:** tanya jawab soal tugas dan jadwal (Gemini, cadangan Groq). Asisten hanya membaca, tidak mengubah data
-
 - **Pengingat deadline:** 3 hari, 1 hari, atau 3 jam sebelum deadline. Dengan Supabase dan kunci push, notifikasi sampai walau aplikasi ditutup; tanpa itu hanya selama aplikasi terbuka
+
+## Susunan folder
+
+| Folder | Isi |
+|---|---|
+| `frontend/` | aplikasi Vue (PWA) yang tampil di HP dan laptop |
+| `backend/` | database, fungsi server Supabase, dan Cloudflare Worker |
 
 ## Coba di komputer
 
 Perlu Node.js 22 atau lebih baru.
 
 ```sh
+cd frontend
 npm install
 npm run dev
 ```
@@ -31,9 +38,10 @@ Semua layanan di bawah punya paket gratis. Batas paket gratis bisa berubah.
 ### 1. Supabase (database, login, server)
 
 1. Buat proyek di [supabase.com](https://supabase.com). Pilih region Singapore.
-2. Di folder proyek ini, ganti `PROJECT_REF` dengan ID proyekmu:
+2. Di folder `backend`, ganti `PROJECT_REF` dengan ID proyekmu:
 
    ```sh
+   cd backend
    npx supabase login
    npx supabase link --project-ref PROJECT_REF
    npx supabase db push
@@ -89,6 +97,7 @@ Kunci publiknya juga dipakai di langkah berikut.
 
 Hubungkan repo ini di dashboard Cloudflare, lalu isi:
 
+- Root directory: `frontend`
 - Build command: `npm run build`
 - Output directory: `dist`
 - Environment variables: `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (anon atau publishable key dari **Project Settings > API**)
@@ -98,10 +107,10 @@ Jangan pernah memasukkan `service_role` atau secret key ke sini.
 
 ### 5. Cloudflare Worker (sinkron dan pengingat tiap 15 menit)
 
-Isi `PROJECT_REF` di `worker/wrangler.toml`, lalu:
+Isi `PROJECT_REF` di `backend/worker/wrangler.toml`, lalu:
 
 ```sh
-cd worker
+cd backend/worker
 npx wrangler deploy
 npx wrangler secret put CRON_SECRET
 ```
@@ -116,19 +125,30 @@ Lalu di bagian **Pengingat deadline**, tekan **Aktifkan notifikasi** dan **Kirim
 
 ## Pengembangan
 
+Tiap folder punya dependensi sendiri. Dari folder utama:
+
 ```sh
+cd frontend
+npm install
 npm test
 npm run build
 ```
 
-Untuk menjalankan mode penuh di lokal, salin `.env.example` menjadi `.env` dan isi.
+```sh
+cd backend
+npm install
+npm test
+```
 
-Menambah fitur: daftarkan di `src/lib/features.ts` (muncul otomatis di menu HP dan pencarian, juga di sidebar bila `group` bernilai `Halaman`; `quick: true` untuk menu cepat), lalu tambahkan rutenya di `src/main.ts`.
+Untuk menjalankan mode penuh di lokal, salin `frontend/.env.example` menjadi `frontend/.env` dan isi.
+
+Menambah fitur: daftarkan di `frontend/src/lib/features.ts` (muncul otomatis di menu HP dan pencarian, juga di sidebar bila `group` bernilai `Halaman`; `quick: true` untuk menu cepat), lalu tambahkan rutenya di `frontend/src/main.ts`.
 
 | Folder | Isi |
 |---|---|
-| `src/` | aplikasi Vue |
-| `supabase/migrations/` | tabel dan aturan akses |
-| `supabase/functions/` | sinkron LMS, pengingat, dan asisten AI |
-| `worker/` | pemicu berkala |
-| `tests/` | parser kalender, pengingat, prompt, dan aturan akses database |
+| `frontend/src/` | halaman, komponen, dan penyimpanan data |
+| `backend/supabase/migrations/` | tabel dan aturan akses |
+| `backend/supabase/functions/` | sinkron LMS, pengingat, dan asisten AI |
+| `backend/supabase/functions/_shared/` | logika bersama; `frontend` juga mengimpor pembaca kalender dan aturan pengingat dari sini |
+| `backend/worker/` | pemicu berkala |
+| `backend/tests/`, `frontend/tests/` | tes |

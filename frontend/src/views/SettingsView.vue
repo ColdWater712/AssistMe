@@ -4,7 +4,7 @@ import ReminderSettings from '../components/ReminderSettings.vue';
 import { disableReminders } from '../lib/reminders';
 import { importItems, isDemo, now, removeFeed, resetDemo, saveFeed, state, syncNow } from '../lib/store';
 import { supabase } from '../lib/supabase';
-import { parseIcs } from '../../supabase/functions/_shared/ics.ts';
+import { parseIcs } from '../../../backend/supabase/functions/_shared/ics.ts';
 import { dueLabel } from '../lib/dates';
 
 const url = ref('');

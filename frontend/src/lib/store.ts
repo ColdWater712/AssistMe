@@ -3,8 +3,8 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { sampleBlocks, sampleTasks } from './sample';
 import type { Block, Feed, Task } from './types';
-import type { LmsItem } from '../../supabase/functions/_shared/ics.ts';
-import { checkFeedUrl } from '../../supabase/functions/_shared/feed-url.ts';
+import type { LmsItem } from '../../../backend/supabase/functions/_shared/ics.ts';
+import { checkFeedUrl } from '../../../backend/supabase/functions/_shared/feed-url.ts';
 
 export const isDemo = !supabase;
 const KEY = 'assistme:v1';

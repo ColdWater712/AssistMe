@@ -4,7 +4,7 @@
 import { reactive, watch } from 'vue';
 import { invoke, now, state } from './store';
 import { supabase } from './supabase';
-import { buildMessages, DEFAULT_LEADS, pickReminders, sentKey } from '../../supabase/functions/_shared/reminders.ts';
+import { buildMessages, DEFAULT_LEADS, pickReminders, sentKey } from '../../../backend/supabase/functions/_shared/reminders.ts';
 
 const PREFS = 'assistme:reminders';
 const SENT = 'assistme:reminders-sent';

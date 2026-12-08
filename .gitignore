@@ -7,5 +7,5 @@ dev-dist/
 .dev.vars
 .wrangler/
 .impeccable/
-supabase/.temp/
+backend/supabase/.temp/
 .claude/

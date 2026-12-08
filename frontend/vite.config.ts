@@ -3,6 +3,8 @@ import vue from '@vitejs/plugin-vue';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  // Aturan pengingat dan pembaca kalender dipakai bersama dengan backend.
+  server: { fs: { allow: ['.', '../backend/supabase/functions/_shared'] } },
   plugins: [
     vue(),
     VitePWA({
